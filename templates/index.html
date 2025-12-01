@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Speaker Recognition</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- 🌌 NEW SCROLL-REACTIVE NEBULA BACKGROUND -->
+  <div id="nebula-bg"></div>
+
+  <!-- Main card -->
+  <div class="container fade-in" id="appContainer" tabindex="0">
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+    <h1 class="title">Speaker Recognition</h1>
+    <p class="subtitle">Upload a 10 - 20 sec audio clip to identify the speaker.</p>
+
+    <!-- Upload Form -->
+    <form id="uploadForm" method="POST" enctype="multipart/form-data" onsubmit="return false;">
+      <div id="drop-area" class="drop-area">
+
+        <p><b>Drag & Drop your WAV file here</b></p>
+        <span class="or">OR<br></span>
+
+        <label class="file-btn">
+          Choose File
+          <input type="file" name="file" id="fileInput" accept="audio/*,.wav" hidden />
+        </label>
+
+        <p id="file-status" class="file-status hidden">✔ File Uploaded Successfully</p>
+      </div>
+
+      <button id="submitBtn" type="submit" class="submit-btn">Predict Speaker</button>
+    </form>
+
+    <!-- Loading state -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Analyzing voice... please wait</p>
+    </div>
+
+    {% if prediction %}
+    <div class="result slide-up">
+      <h2>Predicted Speaker:</h2>
+      <p class="speaker">{{ prediction }}</p>
+      <p>File: {{ filename }}</p>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- HOW IT WORKS (PARALLAX SECTION) -->
+  <div class="how-it-works parallax-section">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+      <div class="step">
+        <span class="icon">🎧</span>
+        <h3>1. Upload Audio</h3>
+        <p>Your WAV file is preprocessed and normalized.</p>
+      </div>
+
+      <div class="step">
+        <span class="icon">📊</span>
+        <h3>2. Extract Features</h3>
+        <p>MFCC & IFCC features are extracted from your voice.</p>
+      </div>
+
+      <div class="step">
+        <span class="icon">🧠</span>
+        <h3>3. Deep Model Predicts</h3>
+        <p>Our neural network embeds your voice & identifies the speaker.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden audio -->
+  <audio id="audioPlayer" controls hidden></audio>
+
+  <!-- ABOUT US FOOTER (PARALLAX SECTION) -->
+  <footer class="footer parallax-section">
+    <h3>About Us</h3>
+
+    <p class="about-text">
+      We develop intelligent voice-based systems powered by deep learning
+      and advanced signal processing. Our mission is to build accurate and 
+      user-friendly audio recognition solutions for real-world applications.
+    </p>
+
+    <p class="credit-title"><b>Project Developed By</b></p>
+
+    <p class="credit">Shravan Bobade</p>
+    <p class="credit">Mrunmayee Bodade</p>
+    <p class="credit">Aditi Kulkarni</p>
+    <p class="credit">Shreenivas Dudhate</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+
+</body>
+</html>

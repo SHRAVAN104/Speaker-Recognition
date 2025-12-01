@@ -1,0 +1,289 @@
+:root{
+  --bg: #0b0f17;
+  --card: #111722;
+  --text: #e4e8f0;
+  --muted: #9aa4b8;
+  --accent: #0f6fff;
+  --accent-2: #00aaff;
+  --glass: rgba(255,255,255,0.02);
+  --glow: rgba(0,160,255,0.28);
+}
+
+/* Light theme */
+:root[data-theme="light"]{
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #0b1220;
+  --muted: #5b6778;
+  --accent: #0066ff;
+  --accent-2: #007aff;
+  --glass: rgba(0,0,0,0.05);
+  --glow: rgba(0,120,255,0.18);
+}
+
+/* GLOBAL */
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x:hidden;
+}
+
+/* ============================================
+   🌌 SCROLL-REACTIVE NEBULA BACKGROUND
+   ============================================ */
+#nebula-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background: radial-gradient(circle at 50% 50%, #00172b, #000000);
+  transition: background 0.15s ease-out;
+}
+
+/* Light Theme Nebula */
+:root[data-theme="light"] #nebula-bg {
+  background: radial-gradient(circle at 50% 50%, #d7e7ff, #8fb7ff);
+}
+
+/* CARD */
+.container{
+  width:90%;
+  max-width:720px;
+  margin:48px auto;
+  padding:36px;
+  background: var(--card);
+  border-radius:18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+  position:relative;
+  z-index:10;
+}
+
+/* Glow ring */
+.container::before{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:22px;
+  background: linear-gradient(90deg, transparent, rgba(0,170,255,0.18), transparent);
+  filter: blur(12px);
+  opacity:0;
+  transform:scale(0.96);
+  transition:0.4s;
+  pointer-events:none;
+}
+.container:hover::before{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:12px;
+  font-weight:700;
+}
+.subtitle{
+  text-align:center;
+  font-size:15px;
+  color:var(--muted);
+  margin-bottom:26px;
+}
+
+/* DROP AREA */
+.drop-area{
+  padding:40px;
+  text-align:center;
+  border:2px dashed rgba(110,130,160,0.18);
+  border-radius:14px;
+  background:var(--glass);
+  color:var(--muted);
+  transition:0.25s;
+}
+.drop-area:hover{
+  background:rgba(255,255,255,0.04);
+  transform: translateY(-4px);
+}
+.drop-area.glow{
+  box-shadow:0 0 20px var(--glow);
+  border-color:var(--accent-2);
+}
+
+/* BUTTONS */
+.file-btn{
+  background:var(--accent-2);
+  color:white;
+  padding:12px 20px;
+  border-radius:12px;
+  cursor:pointer;
+  display:inline-block;
+  transition:0.2s;
+}
+.file-btn:hover{
+  transform:scale(1.05);
+}
+
+.submit-btn{
+  width:100%;
+  padding:14px;
+  margin-top:22px;
+  border-radius:12px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.25s;
+}
+.submit-btn:hover{
+  transform: translateY(-3px);
+  box-shadow:0 0 25px rgba(0,140,255,0.3);
+}
+
+/* STATUS */
+.file-status{
+  margin-top:14px;
+  font-weight:600;
+  color:var(--accent-2);
+}
+
+/* RESULT */
+.result{
+  margin-top:28px;
+  padding:18px;
+  background:rgba(255,255,255,0.03);
+  border-radius:12px;
+}
+.speaker{
+  font-size:24px;
+  color:var(--accent-2);
+  font-weight:700;
+}
+
+/* LOADING */
+.spinner{
+  width:48px;
+  height:48px;
+  border:4px solid #333;
+  border-top:4px solid var(--accent);
+  border-radius:50%;
+  margin:auto;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+/* Theme toggle */
+.theme-toggle{
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:18px;
+  color:var(--muted);
+  background:transparent;
+  border:none;
+  cursor:pointer;
+}
+
+/* HOW IT WORKS */
+.how-it-works{
+  max-width:900px;
+  margin:60px auto;
+  text-align:center;
+}
+.how-it-works h2{
+  font-size:26px;
+}
+.steps{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:18px;
+}
+.step{
+  width:240px;
+  padding:20px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.07);
+}
+.step .icon{
+  font-size:32px;
+  margin-bottom:6px;
+}
+
+/* ===========================
+   ⭐ DARK STEEL FOOTER (Option B)
+   =========================== */
+.footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 80px;
+  padding: 40px 16px;
+  background: #0c131c;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.footer h3 {
+  color: var(--accent-2);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.about-text {
+  max-width: 700px;
+  margin: 0 auto 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.credit-title {
+  margin-top: 20px;
+  color: var(--accent-2);
+  font-size: 16px;
+}
+
+.credit {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* ===========================
+   PARALLAX REVEAL SECTIONS
+   =========================== */
+.parallax-section {
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition: opacity 1s ease, transform 1.2s ease;
+  will-change: transform, opacity;
+}
+
+.parallax-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1);
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .container{padding:22px;}
+  .title{font-size:26px;}
+  .drop-area{padding:30px 20px;}
+  .submit-btn{font-size:16px;}
+}
+
+@media (max-width:430px){
+  .container{padding:18px;}
+  .title{font-size:22px;}
+  .drop-area{padding:24px 14px;}
+}
+
+.hidden{display:none;}
